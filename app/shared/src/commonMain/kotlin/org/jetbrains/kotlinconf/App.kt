@@ -12,6 +12,8 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.kotlinconf.navigation.KotlinConfNavHost
 import org.jetbrains.kotlinconf.ui.theme.KotlinConfTheme
+import org.jetbrains.kotlinconf.utils.LocalWindowSize
+import org.jetbrains.kotlinconf.utils.windowSize
 import org.koin.compose.koinInject
 
 @Composable
@@ -35,7 +37,10 @@ fun App(
         .value
 
     val flags by koinInject<FlagsManager>().flags.collectAsStateWithLifecycle()
-    CompositionLocalProvider(LocalFlags provides flags) {
+    CompositionLocalProvider(
+        LocalFlags provides flags,
+        LocalWindowSize provides windowSize(),
+    ) {
         KotlinConfTheme(
             darkTheme = isDarkTheme,
             rippleEnabled = LocalFlags.current.rippleEnabled,
